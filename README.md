@@ -5,6 +5,7 @@ SideBarAI is a native macOS menu-bar utility with an edge-attached, expandable s
 ## Features
 
 - Usage windows, percentages, reset times, and account or plan labels.
+- A trend line on each card showing its peak usage over the last 7 days. Only the percentages and their times are kept, in the app's preferences on this Mac.
 - Local OMP model token totals (including cached input) for the last 30 days, with Codex and Claude cost estimates calculated from published OpenAI and Anthropic rates—not saved dollar amounts or subscription bills.
 - Manual refresh or scheduled refresh every 1, 5, 15, or 30 minutes, or hourly.
 - Menu-bar controls for showing or hiding the sidebar, compact or expanded views, and attachment to the left, right, top, or bottom screen edge.

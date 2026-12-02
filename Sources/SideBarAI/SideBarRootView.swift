@@ -1072,7 +1072,7 @@ private struct ExpandedDashboardView: View {
             ScrollView(.vertical, showsIndicators: false) {
                 LazyVStack(spacing: 10) {
                     ForEach(store.presentationRecords) { record in
-                        UsageCardView(record: record)
+                        UsageCardView(record: record, history: store.usageHistory.samples[record.recordID] ?? [])
                     }
                 }
                 .padding(.bottom, 14)

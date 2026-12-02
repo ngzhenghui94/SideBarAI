@@ -40,6 +40,7 @@ final class UsageStore {
     private(set) var quotaAlertsEnabled: Bool
     private(set) var isQuotaAlertAuthorizationPending: Bool
     private(set) var quotaAlertsAuthorizationMessage: String?
+    private(set) var usageHistory: UsageHistory
 
     @ObservationIgnored
     private var adapters: [any UsageProviderAdapter]
@@ -108,6 +109,7 @@ final class UsageStore {
         self.quotaAlertDelivery = quotaAlertDelivery
         self.launchAtLoginManager = launchAtLoginManager
         self.quotaAlertEvaluator = QuotaAlertEvaluator(defaults: defaults)
+        self.usageHistory = UsageHistory(defaults: defaults)
         self.hiddenProviders = Self.loadProviders(
             from: defaults,
             key: Self.hiddenProvidersDefaultsKey
@@ -512,6 +514,10 @@ final class UsageStore {
             guard !Task.isCancelled, self.isCurrentRefresh(generation) else { return }
             self.isRefreshing = false
             self.lastRefreshCompleted = Date()
+            // The consolidated Codex card exists only at presentation time, so sample it here too.
+            self.usageHistory.record(self.records + ProviderRecord.consolidatedCodexPresentation(
+                self.records.filter { $0.provider == .chatgpt }
+            ))
             self.deliverQuotaAlertsIfNeeded()
         }
     }

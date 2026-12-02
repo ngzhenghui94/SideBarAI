@@ -1,9 +1,11 @@
+import Charts
 import Foundation
 import SwiftUI
 
 @MainActor
 struct UsageCardView: View {
     let record: ProviderRecord
+    var history: [UsageHistory.Sample] = []
     @Environment(\.sideBarLiquidGlassEnabled) private var usesLiquidGlass
 
     private var cardShape: RoundedRectangle {
@@ -56,6 +58,18 @@ struct UsageCardView: View {
                 Spacer(minLength: 8)
 
                 if let peak = SideBarTheme.percentLabel(peakPercent) {
+                    if history.count > 1 {
+                        Chart(history, id: \.date) {
+                            LineMark(x: .value("Time", $0.date), y: .value("Peak used", min($0.percent, 100)))
+                        }
+                        .chartXAxis(.hidden)
+                        .chartYAxis(.hidden)
+                        .chartYScale(domain: 0...100)
+                        .foregroundStyle(SideBarTheme.usageColor(percentUsed: peakPercent, normal: record.provider.accentColor))
+                        .frame(width: 56, height: 22)
+                        .help("Peak usage over the last 7 days")
+                        .accessibilityLabel("Peak usage trend over the last 7 days")
+                    }
                     VStack(alignment: .trailing, spacing: 0) {
                         Text(peak)
                             .font(.system(size: 22, weight: .bold, design: .rounded))
